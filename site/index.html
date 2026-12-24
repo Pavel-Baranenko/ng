@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#16223f">
+<title>Надя, с Новым годом!</title>
+<link rel="icon" href="img/st-heartcat.webp">
+<style>
+@font-face{font-family:Pacifico;src:url(fonts/pacifico-cyrillic-400.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+@font-face{font-family:Pacifico;src:url(fonts/pacifico-latin-400.woff2);unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:Shantell;font-weight:400;src:url(fonts/shantell-sans-cyrillic-400.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+@font-face{font-family:Shantell;font-weight:400;src:url(fonts/shantell-sans-latin-400.woff2);unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+@font-face{font-family:Shantell;font-weight:700;src:url(fonts/shantell-sans-cyrillic-700.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap}
+@font-face{font-family:Shantell;font-weight:700;src:url(fonts/shantell-sans-latin-700.woff2);unicode-range:U+0000-00FF,U+2000-206F;font-display:swap}
+:root{--night:#16223f;--snow:#eef3fb;--wall:#f2cba6;--ink:#43241a;--berry:#a01f3c;--lamp:#ffc46b;--paper:#fffaf1;--pine:#1d3f37}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#2c3f6b;color:var(--snow);font:400 18px/1.45 Shantell,"Comic Sans MS",sans-serif;overflow-x:hidden}
+body.locked{overflow:hidden}
+h1,h2{font-family:Pacifico,cursive;font-weight:400;line-height:1.3;text-wrap:balance}
+img{display:block;width:100%;height:auto}
+.col{max-width:560px;margin:0 auto;padding:0 20px;position:relative}
+
+/* вход */
+#gate{position:fixed;inset:0;z-index:20;background:var(--night);display:none;place-items:center;text-align:center;padding:24px;transition:opacity .7s,visibility .7s}
+.js #gate{display:grid}
+#gate.open{opacity:0;visibility:hidden}
+#gate img{width:112px;margin:0 auto 20px}
+#gate p{font:400 32px/1.4 Pacifico,cursive;margin-bottom:28px}
+#gate small{display:block;margin-top:18px;font-size:15px;color:#b9c6e2}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.cta{background:var(--lamp);color:#3a2108;font-weight:700;font-size:20px;padding:15px 38px;border-radius:16px}
+.cta:active{transform:translateY(2px)}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+
+/* улица */
+.street{position:relative;background:linear-gradient(#16223f,#2c3f6b);padding-top:max(44px,env(safe-area-inset-top))}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+h1{font-size:clamp(46px,14vw,76px);color:#fff4df}
+.from{margin:10px 0 30px;font-size:20px;color:var(--lamp)}
+figure{position:relative;margin-bottom:52px}
+figure .ph{border:7px solid var(--paper);border-radius:6px;box-shadow:0 10px 24px #2a120840;background:var(--paper)}
+.street .ph{box-shadow:0 10px 30px #0006}
+figcaption{padding:12px 6px 0;font-size:19px;line-height:1.35}
+.wide{margin-left:-8px;margin-right:-8px}
+.l{width:86%;transform:rotate(-1.4deg)}
+.r{width:86%;margin-left:auto;transform:rotate(1.3deg)}
+.r figcaption{text-align:right}
+.st{position:absolute;z-index:2;width:66px;filter:drop-shadow(0 2px 3px #0004)}
+
+/* крыша и дом */
+.roof{display:block;width:100%;max-width:640px;margin:0 auto;position:relative}
+.home{position:relative;background:var(--wall);color:var(--ink);max-width:560px;margin:-1px auto 0;padding:16px 0 30px;overflow:hidden}
+#wire{position:absolute;left:0;top:0;pointer-events:none}
+#wire path{fill:none;stroke:#5c7a52;stroke-width:2.5}
+#wire ellipse{fill:var(--c);opacity:.35;transition:opacity .6s}
+#wire .on ellipse{opacity:1;filter:drop-shadow(0 0 6px var(--c))}
+.home h2{font-size:36px;color:var(--berry);margin:34px 0 24px}
+.home h2.first{margin-top:0;text-align:center}
+.home figcaption,.home .col>h2{background:var(--wall);width:fit-content;border-radius:10px}
+.home figcaption{margin-top:8px;padding:4px 8px}
+.home .r figcaption{margin-left:auto}
+.home .col>h2.first{margin-inline:auto;background:none}
+@media (max-width:640px){.street{overflow:hidden}.roof{width:114.29%;margin-left:-7.143%}.home,.bonya{max-width:none}}
+
+/* два дубля */
+.takes{display:block;width:100%;padding:0;position:relative;text-align:left}
+.takes img+img{position:absolute;inset:0;opacity:0}
+.takes.two img+img{opacity:1}
+.takes .ph{overflow:hidden;position:relative}
+
+.clock{background:var(--night);color:var(--snow);border-radius:20px;padding:24px 14px;text-align:center;margin:56px 0 40px;position:relative}
+.clock b{display:block;font:400 38px/1.3 Pacifico,cursive;color:var(--lamp);font-variant-numeric:tabular-nums}
+.units{display:grid;grid-template-columns:repeat(4,1fr);margin-top:8px}
+.units span{font-size:14px;color:#c5d0e8}
+.letter{background:var(--paper);border-radius:6px;padding:30px 24px 26px;box-shadow:0 10px 24px #2a120830;font-size:19px;line-height:1.55;position:relative;margin-bottom:46px}
+.letter h2{margin:0 0 14px;font-size:32px}
+.letter p{margin-bottom:14px}
+.letter .sign{font:400 27px/1.5 Pacifico,cursive;color:var(--berry);margin:20px 0 0}
+
+.bonya{background:var(--pine);color:#f3f0df;max-width:560px;margin:0 auto;padding:46px 0 calc(40px + env(safe-area-inset-bottom))}
+.bonya h2{font-size:clamp(28px,9.4vw,52px);white-space:nowrap;text-align:center;color:var(--lamp);margin-bottom:28px}
+.bonya figure:last-child{margin-bottom:56px}
+
+#music{position:fixed;z-index:10;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:50px;height:50px;border-radius:50%;background:var(--paper);color:var(--berry);box-shadow:0 3px 12px #0005;display:grid;place-items:center}
+#music svg{width:26px;height:26px}
+#music .off{display:none}
+#music[aria-pressed=false] .off{display:block}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div id="gate" role="dialog" aria-modal="true" aria-label="Открытка для Нади">
+  <div>
+    <img src="img/st-heartcat.webp" alt="" width="260" height="260">
+    <p>Надя, это тебе</p>
+    <button class="cta" id="open">Открыть</button>
+    <small>внутри играет музыка</small>
+  </div>
+</div>
+
+<audio id="song" src="music.mp3" loop preload="auto"></audio>
+<button id="music" aria-label="Музыка" aria-pressed="false">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="off" d="M3 3l18 18"/></svg>
+</button>
+
+<main>
+<section class="street">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="col">
+    <h1>Надя, с&nbsp;Новым годом!</h1>
+    <p class="from">С любовью, твой Паша</p>
+    <figure class="wide">
+      <img class="ph" src="img/street-1.jpg" width="1080" height="810" alt="Паша и Надя щека к щеке на заснеженной улице">
+      <figcaption>Щека к щеке, и никакой мороз не страшен</figcaption>
+    </figure>
+    <figure class="r">
+      <img class="ph" src="img/street-2.jpg" width="1080" height="810" alt="Паша и Надя складывают губы уточкой на вечерней прогулке">
+      <figcaption>Снег, фонари и две уточки</figcaption>
+      <img class="st" style="left:-34px;bottom:-14px;width:74px;transform:rotate(-7deg)" src="img/st-frog.webp" alt="">
+    </figure>
+  </div>
+  <svg class="roof" viewBox="0 0 640 250" aria-hidden="true">
+    <rect x="455" y="52" width="58" height="120" fill="#8a4a3a"/><path d="M446 56q0-20 20-20h36q20 0 20 20z" fill="#eef3fb"/>
+    <path d="M40 250V206L320 58 600 206V250z" fill="#f2cba6"/>
+    <path d="M320 24 640 196v22q-12 18-26 4-14 18-32-4-14 8-24-10L320 84 82 208q-10 18-24 10-18 22-32 4-14 14-26-4v-22z" fill="#eef3fb"/>
+    <circle cx="320" cy="164" r="34" fill="#ffc46b" stroke="#fffaf1" stroke-width="8"/><path d="M320 130v68M286 164h68" stroke="#fffaf1" stroke-width="6"/>
+    <path d="M40 249h560v1H40z" fill="#f2cba6"/>
+  </svg>
+</section>
+
+<section class="home" id="home">
+  <svg id="wire" aria-hidden="true"></svg>
+  <div class="col">
+    <h2 class="first">А теперь домой, греться</h2>
+    <figure class="l">
+      <img class="ph" loading="lazy" src="img/mood.jpg" width="1080" height="811" alt="Паша улыбается, Надя смешно морщится">
+      <figcaption>Два настроения в одном кадре</figcaption>
+      <img class="st" loading="lazy" style="right:-32px;bottom:0;transform:rotate(8deg)" src="img/st-heartham.webp" alt="">
+    </figure>
+    <figure class="wide">
+      <button class="takes" id="takes" aria-label="Показать другой дубль">
+        <span class="ph" style="display:block"><img src="img/take-1.jpg" width="1080" height="811" alt="Надя лежит на руке у Паши"><img src="img/take-2.jpg" width="1080" height="811" alt="Тот же кадр, но Надя показывает язык"></span>
+      </button>
+      <figcaption id="takecap">Дубль первый: нежность</figcaption>
+    </figure>
+
+    <h2>Ушной отдел</h2>
+    <figure class="r">
+      <img class="ph" loading="lazy" src="img/bunny-nadya.jpg" width="1080" height="1440" alt="Надя с белыми заячьими ушками">
+      <figcaption>Зайка</figcaption>
+    </figure>
+    <figure class="l">
+      <img class="ph" loading="lazy" src="img/cat-nadya.jpg" width="1080" height="1441" alt="Надя с розовыми кошачьими ушками">
+      <figcaption>Киса</figcaption>
+      <img class="st" loading="lazy" style="right:-34px;bottom:4px;transform:rotate(6deg)" src="img/st-wallet.webp" alt="">
+    </figure>
+    <figure class="wide">
+      <img class="ph" loading="lazy" src="img/bunny-pasha.jpg" width="1080" height="811" alt="Паша в заячьих ушках, Надя кусает его за щёку">
+      <figcaption>Ещё один заяц. Пойман и надкушен</figcaption>
+    </figure>
+
+    <h2>Спа-салон на диване</h2>
+    <figure class="l">
+      <img class="ph" loading="lazy" src="img/mask-1.jpg" width="1080" height="1067" alt="Паша и Надя в масках для лица">
+      <figcaption>Красота требует масок</figcaption>
+      <img class="st" loading="lazy" style="right:-32px;bottom:2px;width:62px" src="img/st-hamevil.webp" alt="">
+    </figure>
+    <figure class="r">
+      <img class="ph" loading="lazy" src="img/mask-2.jpg" width="808" height="540" alt="Надя и Паша в тканевой маске">
+      <figcaption>Клиенты довольны</figcaption>
+    </figure>
+
+    <h2>Просто Надя</h2>
+    <figure class="wide">
+      <img class="ph" loading="lazy" src="img/bows.jpg" width="1080" height="1440" alt="Надя с розовыми бантиками в волосах, глаза закрыты">
+      <figcaption>Три бантика и самая красивая девушка</figcaption>
+    </figure>
+    <figure class="l">
+      <img class="ph" loading="lazy" src="img/tongue.jpg" width="1080" height="1438" alt="Надя показывает язык в камеру">
+      <figcaption>И она же. Бе-е-е!</figcaption>
+      <img class="st" loading="lazy" style="right:-30px;bottom:6px;transform:rotate(7deg)" src="img/st-angrycat.webp" alt="">
+    </figure>
+
+    <div class="clock" id="clock" hidden>
+      <p>До Нового года осталось</p>
+      <div class="units"><span><b id="d">0</b>дн.</span><span><b id="h">0</b>ч.</span><span><b id="m">0</b>мин.</span><span><b id="s">0</b>сек.</span></div>
+    </div>
+
+    <!-- ПИСЬМО: Паша, поменяй текст на свой -->
+    <article class="letter">
+      <h2>Надюша!</h2>
+      <p>Спасибо тебе за этот год. За прогулки по снегу, за маски на диване и за все смешные рожицы в камеру.</p>
+      <p>С тобой даже самый обычный вечер хочется сфотографировать и сохранить.</p>
+      <p>Пусть в новом году таких вечеров будет ещё больше. А я буду рядом, с ушками или без.</p>
+      <p class="sign">Люблю тебя. Паша</p>
+    </article>
+  </div>
+</section>
+
+<section class="bonya">
+  <div class="col">
+    <h2>БОНУС - БОНЯ!</h2>
+    <figure class="l">
+      <img class="ph" loading="lazy" src="img/bonya-portrait.jpg" width="933" height="1531" alt="Пушистая серая кошка Боня смотрит в камеру">
+      <figcaption>Главная в доме</figcaption>
+      <img class="st" loading="lazy" style="right:-32px;bottom:4px;width:62px" src="img/st-hamchip.webp" alt="">
+    </figure>
+    <figure class="r">
+      <img class="ph" loading="lazy" src="img/bonya-grass.jpg" width="1080" height="1440" alt="Боня сидит рядом с миской кошачьей травы">
+      <figcaption>Охраняет газон</figcaption>
+    </figure>
+    <figure class="wide">
+      <img class="ph" loading="lazy" src="img/bonya-ears.jpg" width="1080" height="990" alt="Боня лежит в белых заячьих ушках">
+      <figcaption>И ей тоже достались ушки</figcaption>
+    </figure>
+  </div>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id), calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* музыка: браузеры разрешают звук только после касания, поэтому старт по кнопке «Открыть» */
+const song=$('song'), mus=$('music'); let want=false;
+const sync=()=>mus.setAttribute('aria-pressed',!song.paused);
+const play=()=>{want=true;song.volume=.6;song.play().catch(sync)};
+song.onplay=song.onpause=sync;
+mus.onclick=()=>{if(song.paused)play();else{want=false;song.pause()}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)song.pause();else if(want)song.play().catch(sync)});
+document.body.classList.add('locked');
+$('open').onclick=()=>{play();$('gate').classList.add('open');document.body.classList.remove('locked')};
+
+/* снег */
+const cv=$('snow'),cx=cv.getContext('2d');let fl=[],W,H,vis=true;
+function sizeSnow(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;
+  fl=Array.from({length:Math.min(220,W*H/7500|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.4,p:Math.random()*6}))}
+function snow(t){cx.clearRect(0,0,W,H);cx.fillStyle='#ffffffc0';cx.beginPath();
+  for(const f of fl){if(!calm){f.y+=.25+f.r*.28;f.x+=Math.sin(t/1500+f.p)*.3;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}}
+    cx.moveTo(f.x+f.r,f.y);cx.arc(f.x,f.y,f.r,0,7)}
+  cx.fill();if(vis&&!calm)requestAnimationFrame(snow)}
+new IntersectionObserver(([e])=>{const was=vis;vis=e.isIntersecting;if(vis&&!was)requestAnimationFrame(snow)}).observe(cv);
+
+/* гирлянда: лампочки загораются по мере прокрутки */
+const home=$('home'),wire=$('wire');let bulbs=[];
+function garland(){const w=home.clientWidth,h=home.clientHeight,step=560,x=y=>w/2+Math.cos(y/step*Math.PI)*(w/2-15);
+  let d='';for(let y=0;y<=h;y+=20)d+=(y?'L':'M')+x(y).toFixed(1)+' '+y;
+  const c=['#ff5a4e','#ffb01f','#2fa36b','#3f7fe0','#ff7fb0'];let g='';
+  for(let y=40,i=0;y<h;y+=76,i++)g+=`<g data-y="${y}" style="--c:${c[i%5]}"><ellipse cx="${x(y).toFixed(1)}" cy="${y+7}" rx="6" ry="9"/></g>`;
+  wire.setAttribute('width',w);wire.setAttribute('height',h);wire.innerHTML=`<path d="${d}"/>`+g;
+  const txt=[...home.querySelectorAll('figcaption,.col>h2')].map(e=>e.getBoundingClientRect());
+  bulbs=[...wire.querySelectorAll('g')].filter(b=>{const q=b.getBoundingClientRect();
+    const hit=txt.some(e=>q.right>e.left-3&&q.left<e.right+3&&q.bottom>e.top-3&&q.top<e.bottom+3);if(hit)b.remove();return !hit});light()}
+function light(){const line=innerHeight*.72-home.getBoundingClientRect().top;for(const b of bulbs)b.classList.toggle('on',+b.dataset.y<line)}
+addEventListener('scroll',light,{passive:true});
+let lastW=0,lastH=0;
+function layout(){if(cv.offsetWidth!==W||cv.offsetHeight!==H){sizeSnow();if(calm)snow(0)}
+  if(home.clientWidth!==lastW||home.clientHeight!==lastH){lastW=home.clientWidth;lastH=home.clientHeight;garland()}}
+const ro=new ResizeObserver(layout);ro.observe(home);ro.observe(cv);layout();if(!calm)requestAnimationFrame(snow);
+
+/* два дубля */
+let two=false;const flip=()=>{two=!two;$('takes').classList.toggle('two',two);$('takecap').textContent=two?'Дубль второй: бе-е-е!':'Дубль первый: нежность'};
+let timer=calm?0:setInterval(flip,2600);
+$('takes').onclick=()=>{clearInterval(timer);flip()};
+
+/* отсчёт до 2027 по времени телефона */
+const ny=new Date(2027,0,1);$('clock').hidden=false;
+function tick(){let s=Math.floor((ny-Date.now())/1000);
+  if(s<=0){$('clock').innerHTML='<b>2027 уже здесь!</b><p>С Новым годом, любимая</p>';clearInterval(tk);return}
+  $('d').textContent=s/86400|0;$('h').textContent=(s/3600|0)%24;$('m').textContent=(s/60|0)%60;$('s').textContent=s%60}
+const tk=setInterval(tick,1000);tick();
+</script>
+</body>
+</html>
